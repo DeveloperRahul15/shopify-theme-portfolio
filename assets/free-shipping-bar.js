@@ -1,20 +1,25 @@
-// Re-renders the free-shipping bar after cart changes without a page reload.
-// Listens for the cart:updated event your cart drawer dispatches with the new cart JSON.
+// Updates the free-shipping bar after cart changes without a page reload.
+// In Dawn it listens to the theme's cart-update pub/sub event; in other themes,
+// dispatch `cart:updated` on document with `{ detail: { cart } }`.
 class FreeShippingBar extends HTMLElement {
   connectedCallback() {
     this.onCartUpdate = (event) => this.render(event.detail?.cart);
     document.addEventListener('cart:updated', this.onCartUpdate);
+    if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+      this.unsubscribe = subscribe(PUB_SUB_EVENTS.cartUpdate, (event) => this.render(event.cartData));
+    }
   }
 
   disconnectedCallback() {
     document.removeEventListener('cart:updated', this.onCartUpdate);
+    this.unsubscribe?.();
   }
 
   render(cart) {
-    if (!cart) return;
+    if (!cart || typeof cart.total_price !== 'number') return;
     const threshold = Number(this.dataset.threshold);
     const remaining = threshold - cart.total_price;
-    const progress = Math.min(100, Math.round((cart.total_price / threshold) * 100));
+    const progress = Math.min(100, Math.floor((cart.total_price / threshold) * 100));
     const format = (cents) =>
       new Intl.NumberFormat(document.documentElement.lang || undefined, {
         style: 'currency',

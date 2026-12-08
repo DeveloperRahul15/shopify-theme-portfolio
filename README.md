@@ -10,7 +10,7 @@ Each one is plain Liquid, CSS and a small native web component. No libraries or 
 | Component | Files | What it does |
 | --- | --- | --- |
 | Collection tabs | `sections/featured-collection-tabs.liquid`, `assets/featured-collection-tabs.{js,css}` | A homepage section that shows products from several collections in tabs. Merchants add and rename tabs as blocks. Keyboard accessible (WAI-ARIA tabs pattern). |
-| Free-shipping bar | `snippets/free-shipping-bar.liquid`, `assets/free-shipping-bar.{js,css}` | A cart progress bar toward free shipping. Updates live when the cart drawer dispatches `cart:updated`. |
+| Free-shipping bar | `snippets/free-shipping-bar.liquid`, `assets/free-shipping-bar.{js,css}` | A cart progress bar toward free shipping. Updates live on Dawn's cart-update event (or a `cart:updated` event in other themes). |
 
 ### Use in a Dawn theme
 
