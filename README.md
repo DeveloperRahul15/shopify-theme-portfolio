@@ -26,17 +26,17 @@ Each one is plain Liquid, CSS and a small native web component. No libraries or 
 
 ## Selected projects
 
-| Project | Type | My work |
+| Project | Company | My work |
 | --- | --- | --- |
-| Keurig Alta (Publicis Sapient) | Shopify Plus | Storefront development as a contract developer |
-| Mindful Souls (VGL) | Shopify | Theme build and customization |
-| Max Warehouse | Shopify Plus, B2B | Custom theme features and product filters |
-| Kashkha | International | Shopify Markets, multi-currency, multi-language and RTL |
-| Bruce Bolt | Fashion | Theme customization and performance |
-| Let's Be Healthy | Health | Custom sections and app integrations |
-| Xtreme Soccer | Sports | Mega menu, filters and cart drawer |
-| Shop Milano | Fashion | Theme customization |
-| Niiyaa | Jewelry | Store build, Razorpay/PayU payments |
+| Keurig Alta | Publicis Sapient | Custom landing and content pages from design mockups with Liquid, JavaScript and OS 2.0 sections |
+| Mindful Souls | VGL | Reusable theme sections, home/collection/product/landing page customization, app integrations and performance |
+| [Max Warehouse](https://maxwarehouse.com) | Brainvire | Liquid cleanup, asset compression and lazy loading; redesigned home, product page and header navigation; Hotjar |
+| [Kashkha](https://kashkha.com) | Brainvire | Shopify Markets currency and language switcher, country selector, RTL theme support, loyalty and wishlist apps |
+| [Bruce Bolt](https://brucebolt.us) | Brainvire | Custom Liquid templates, advanced product filtering (JavaScript and tag logic) and a custom cart drawer |
+| [Let's Be Healthy](https://letsbehealthy.com) | Brainvire | Landing pages with sections, custom mega menu, filtered categories, page speed and product-page SEO |
+| Xtreme Soccer Online | Brainvire | Variants, metafields and size charts |
+| Shop Milano | Brainvire | Dawn customization and sliders |
+| Niiyaa | Create N Code | Razorpay/PayU payments, swatches and collection filters |
 
 ## Skills
 
