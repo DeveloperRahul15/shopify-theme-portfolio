@@ -1,0 +1,85 @@
+{%- comment -%}
+  Online Store 2.0 section: products from several collections behind accessible tabs.
+  Each block is one tab; merchants add, reorder and rename tabs in the theme editor.
+{%- endcomment -%}
+{{ 'featured-collection-tabs.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'featured-collection-tabs.js' | asset_url }}" defer></script>
+
+<div class="page-width section-{{ section.id }}-padding collection-tabs">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="collection-tabs__heading {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+  {%- endif -%}
+
+  <collection-tabs>
+    <div class="collection-tabs__list" role="tablist">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          role="tab"
+          id="Tab-{{ block.id }}"
+          aria-controls="Panel-{{ block.id }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          {{ block.settings.label | default: block.settings.collection.title }}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div
+        role="tabpanel"
+        id="Panel-{{ block.id }}"
+        aria-labelledby="Tab-{{ block.id }}"
+        {% unless forloop.first %}hidden{% endunless %}
+      >
+        <ul class="grid product-grid grid--2-col-tablet-down grid--{{ section.settings.columns }}-col-desktop" role="list">
+          {%- for product in block.settings.collection.products limit: section.settings.products_to_show -%}
+            <li class="grid__item">
+              {% render 'card-product', card_product: product, media_aspect_ratio: 'adapt' %}
+            </li>
+          {%- else -%}
+            <li class="grid__item">Choose a collection for this tab.</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </collection-tabs>
+</div>
+
+{% schema %}
+{
+  "name": "Collection tabs",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "label": "Products per tab", "default": 4 },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "label": "Columns on desktop", "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Tab label", "info": "Defaults to the collection title" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Collection tabs", "blocks": [{ "type": "tab" }, { "type": "tab" }] }]
+}
+{% endschema %}

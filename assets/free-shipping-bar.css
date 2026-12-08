@@ -1,0 +1,5 @@
+.free-shipping-bar { display: grid; gap: 0.6rem; margin-block: 1.2rem; }
+.free-shipping-bar__text { margin: 0; font-size: 1.3rem; }
+.free-shipping-bar__track { height: 0.6rem; border-radius: 1rem; background: rgb(var(--color-foreground) / 0.1); overflow: hidden; }
+.free-shipping-bar__fill { display: block; height: 100%; width: var(--progress, 0%); background: rgb(var(--color-button)); transition: width 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .free-shipping-bar__fill { transition: none; } }

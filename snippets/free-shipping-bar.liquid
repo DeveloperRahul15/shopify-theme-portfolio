@@ -1,0 +1,31 @@
+{%- doc -%}
+  Free-shipping progress bar for the cart drawer or cart page.
+  The threshold is passed in the store currency (for example from a theme setting).
+
+  @param {number} threshold - Free-shipping threshold in store-currency units (for example 999).
+
+  @example
+  {% render 'free-shipping-bar', threshold: settings.free_shipping_threshold %}
+{%- enddoc -%}
+{%- liquid
+  assign threshold_cents = threshold | times: 100 | round
+  assign remaining = threshold_cents | minus: cart.total_price
+  assign progress = cart.total_price | times: 100 | divided_by: threshold_cents
+  if progress > 100
+    assign progress = 100
+  endif
+-%}
+{%- if threshold_cents > 0 -%}
+  <free-shipping-bar class="free-shipping-bar" data-threshold="{{ threshold_cents }}">
+    <p class="free-shipping-bar__text" aria-live="polite">
+      {%- if remaining > 0 -%}
+        You're <strong>{{ remaining | money }}</strong> away from free shipping
+      {%- else -%}
+        You've unlocked free shipping
+      {%- endif -%}
+    </p>
+    <div class="free-shipping-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress }}">
+      <span class="free-shipping-bar__fill" style="--progress: {{ progress }}%;"></span>
+    </div>
+  </free-shipping-bar>
+{%- endif -%}

@@ -1,0 +1,17 @@
+.collection-tabs__heading { text-align: center; margin-bottom: 2rem; }
+.collection-tabs__list { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2.4rem; }
+.collection-tabs__list [role='tab'] {
+  padding: 0.8rem 1.8rem;
+  border: 1px solid rgb(var(--color-foreground) / 0.2);
+  border-radius: 4rem;
+  background: none;
+  color: rgb(var(--color-foreground));
+  font: inherit;
+  cursor: pointer;
+}
+.collection-tabs__list [role='tab'][aria-selected='true'] {
+  background: rgb(var(--color-button));
+  border-color: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+}
+.collection-tabs__list [role='tab']:focus-visible { outline: 2px solid rgb(var(--color-foreground)); outline-offset: 2px; }
